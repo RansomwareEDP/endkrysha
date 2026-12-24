@@ -9,7 +9,9 @@
     One surface per thing: Signals in the sidebar only (the wire ticker was retired),
     the Bloodline band is the single door to the seven parts, the archive is a text index,
     and Biographies is a first-class section with the buckets carrying the argument.
-    Signals refresh: update the four items and the "Updated dd Mmm" label here, and append
+    Signals: the wire mixes two sources, newest first, six items at most. Confirmed events from the
+    Observatory map (data/packs/events.js) arrive by themselves with each monthly. Items written by
+    hand live in HAND in the script at the bottom of this page: add new ones at the top, and append
     the outgoing batch to signals.html. Nothing is ever deleted from the wire archive.
   -->
   <meta name="description" content="Independent threat intelligence research on the dependencies that keep Russian ransomware in business: the money, the metal, and the krysha, the state protection layer. Sourced dispatches and signals with analytic confidence labels.">
@@ -17,14 +19,14 @@
   <meta property="og:site_name" content="END KRYSHA">
   <meta property="og:title" content="END KRYSHA &middot; Ransomware Threat Intelligence Research">
   <meta property="og:description" content="Independent threat intelligence research on the dependencies that keep Russian ransomware in business: the money, the metal, and the krysha, the state protection layer. Sourced dispatches and signals with analytic confidence labels.">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="images/og-card.png">
+  <meta property="og:url" content="https://endkrysha.com/">
+  <meta property="og:image" content="https://endkrysha.com/images/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="END KRYSHA &middot; Ransomware Threat Intelligence Research">
   <meta name="twitter:description" content="Independent threat intelligence research on the dependencies that keep Russian ransomware in business: the money, the metal, and the krysha, the state protection layer. Sourced dispatches and signals with analytic confidence labels.">
-  <meta name="twitter:image" content="images/og-card.png">
+  <meta name="twitter:image" content="https://endkrysha.com/images/og-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,7 +34,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --bg: #110f0b; --bg-2: #1a1611; --bg-3: #221d16;
-      --cream: #f0e7d8; --cream-dim: #b3a892; --cream-faint: #79705f;
+      --cream: #f0e7d8; --cream-dim: #cbc0ab; --cream-faint: #a3977f;
       --rule: rgba(240,231,216,0.12); --rule-strong: rgba(240,231,216,0.28);
       --neon: #b388ff; --neon-soft: rgba(179,136,255,0.5);
       --neon-glow: 0 0 6px rgba(179,136,255,0.8), 0 0 18px rgba(179,136,255,0.45);
@@ -52,7 +54,7 @@
 
     /* ====== MASTHEAD ====== */
     .masthead { position: relative; z-index: 4; border-bottom: 1px solid var(--rule-strong); background: rgba(17,15,11,0.55); }
-    .mast-date { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.65rem 0 0.55rem; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-faint); }
+    .mast-date { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.65rem 0 0.55rem; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); }
     .mast-date .live { color: var(--amber); display: flex; align-items: center; gap: 0.45rem; }
     .mast-date .live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--neon); box-shadow: var(--neon-glow); animation: pulse 3s ease-in-out infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
@@ -60,10 +62,10 @@
     .nameplate h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); font-weight: 400; line-height: 0.92; letter-spacing: 0.02em; text-transform: uppercase; }
     .nameplate h1 .kry { font-weight: 700; color: var(--neon); text-shadow: 0 0 14px var(--neon-soft), 0 0 38px var(--neon-soft); animation: flicker 7s linear infinite; }
     @keyframes flicker { 0%,100% { opacity: 1; } 2% { opacity: 0.55; } 2.5% { opacity: 1; } 8% { opacity: 0.8; } 8.4% { opacity: 1; } 52% { opacity: 1; } 53% { opacity: 0.6; } 53.4% { opacity: 1; } }
-    .nameplate .motto { margin-top: 0.55rem; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cream-dim); }
+    .nameplate .motto { margin-top: 0.55rem; font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-dim); }
     .nameplate .motto i { font-style: normal; color: var(--amber); padding: 0 0.55rem; }
     .mast-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0; margin-top: 1rem; border-top: 1px solid var(--rule); }
-    .mast-nav a { font-family: var(--mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--cream-dim); padding: 0.75rem 1.3rem; border-right: 1px solid var(--rule); transition: color 0.15s, background 0.15s; }
+    .mast-nav a { font-family: var(--mono); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: var(--cream-dim); padding: 0.75rem 1.3rem; border-right: 1px solid var(--rule); transition: color 0.15s, background 0.15s; }
     .mast-nav a:first-child { border-left: 1px solid var(--rule); }
     .mast-nav a:hover { color: var(--neon); background: rgba(179,136,255,0.06); }
     .mast-nav a.ext { color: var(--amber); }
@@ -71,10 +73,10 @@
     /* sticky compact nav appears after scrolling past masthead */
     .stick { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0.7rem 2.2rem; background: rgba(17,15,11,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule-strong); transform: translateY(-100%); transition: transform 0.25s ease; }
     .stick.on { transform: none; }
-    .stick .sb { font-family: var(--mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; text-decoration: none; color: var(--cream); }
+    .stick .sb { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: var(--cream); }
     .stick .sb b { color: var(--neon); font-weight: 600; }
     .stick ul { display: flex; gap: 1.3rem; list-style: none; }
-    .stick a:not(.sb) { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--cream-dim); }
+    .stick a:not(.sb) { font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: var(--cream-dim); }
     .stick a:not(.sb):hover { color: var(--neon); }
 
     /* ====== FRONT PAGE GRID ====== */
@@ -82,10 +84,10 @@
     .front-main { padding: 1.8rem 2.2rem 1.8rem 0; border-right: 1px solid var(--rule); }
     .front-side { padding: 1.8rem 0 1.8rem 1.8rem; }
 
-    .col-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; font-family: var(--mono); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cream-faint); padding-bottom: 0.7rem; border-bottom: 2px solid var(--rule-strong); margin-bottom: 1.2rem; }
+    .col-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; font-family: var(--mono); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); padding-bottom: 0.7rem; border-bottom: 2px solid var(--rule-strong); margin-bottom: 1.2rem; }
     .col-head .lbl { color: var(--cream); }
     .col-head .lbl b { color: var(--neon); font-weight: 600; }
-    .col-head a { color: var(--cream-faint); text-decoration: none; letter-spacing: 0.12em; font-weight: 500; }
+    .col-head a { color: var(--cream-faint); text-decoration: none; letter-spacing: 0.04em; font-weight: 500; }
     .col-head a:hover { color: var(--neon); }
 
     /* ====== HOUSE PHOTO TREATMENT : neon-noir duotone ====== */
@@ -94,76 +96,76 @@
     .tone::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(135deg, #b388ff, #4a3d68 45%, #1c1610 90%); mix-blend-mode: color; }
     .tone.warm::before { background: linear-gradient(135deg, #ffb454, #6b4d2e 45%, #1c1610 90%); }
     .tone::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.14) 0, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 3px), radial-gradient(ellipse at 50% 30%, transparent 55%, rgba(17,15,11,0.55) 100%); }
-    .tone .photo-tag { position: absolute; left: 0.8rem; bottom: 0.7rem; z-index: 3; font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-dim); background: rgba(17,15,11,0.75); border: 1px solid var(--rule); padding: 0.28rem 0.5rem; }
+    .tone .photo-tag { position: absolute; left: 0.8rem; bottom: 0.7rem; z-index: 3; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-dim); background: rgba(17,15,11,0.75); border: 1px solid var(--rule); padding: 0.28rem 0.5rem; }
 
     /* lead story : image-forward */
     .lead { display: block; text-decoration: none; color: inherit; }
     .lead .tone { aspect-ratio: 21 / 9; }
     .lead-txt { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.8rem; padding-top: 1.2rem; }
-    .lead-meta { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.9rem; }
-    .tag { border: 1px solid var(--neon-soft); color: var(--neon); padding: 0.2rem 0.45rem; font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .lead-meta { font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .tag { border: 1px solid var(--neon-soft); color: var(--neon); padding: 0.2rem 0.45rem; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; }
     .lead h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; transition: color 0.15s; }
     .lead:hover h2 { color: var(--neon); }
-    .lead .excerpt { margin-top: 1rem; font-size: 1.02rem; font-weight: 300; line-height: 1.62; color: var(--cream-dim); }
-    .lead .readon { display: inline-block; margin-top: 1.1rem; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream); border-bottom: 1px solid var(--rule-strong); padding-bottom: 2px; }
+    .lead .excerpt { margin-top: 1rem; font-size: 1.02rem; font-weight: 400; line-height: 1.62; color: var(--cream-dim); }
+    .lead .readon { display: inline-block; margin-top: 1.1rem; font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream); border-bottom: 1px solid var(--rule-strong); padding-bottom: 2px; }
     .lead:hover .readon { color: var(--neon); border-color: var(--neon); }
 
     /* secondary story row : with thumbs */
     .second-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; margin-top: 1.6rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
     .second { text-decoration: none; color: inherit; display: block; }
     .second .tone { aspect-ratio: 16 / 9; margin-bottom: 0.8rem; }
-    .second .s-meta { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.5rem; }
+    .second .s-meta { font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.5rem; }
     .second h3 { font-size: 1.32rem; font-weight: 500; line-height: 1.18; transition: color 0.15s; }
     .second:hover h3 { color: var(--neon); }
-    .second p { margin-top: 0.55rem; font-size: 0.88rem; font-weight: 300; line-height: 1.55; color: var(--cream-dim); }
-    .second .s-foot { margin-top: 0.6rem; font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream-faint); }
+    .second p { margin-top: 0.55rem; font-size: 1.0rem; font-weight: 400; line-height: 1.55; color: var(--cream-dim); }
+    .second .s-foot { margin-top: 0.6rem; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); }
 
     /* ====== SIGNALS column (trimmed: no take paragraph on the homepage) ====== */
     .signal { display: block; text-decoration: none; color: inherit; padding: 0.95rem 0; border-bottom: 1px solid var(--rule); }
     .signal:first-of-type { padding-top: 0.1rem; }
-    .sig-top { display: flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream-faint); flex-wrap: wrap; }
+    .sig-top { display: flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); flex-wrap: wrap; }
     .sig-top .src { color: var(--cream-dim); }
-    .sig-tag { padding: 0.14rem 0.4rem; border: 1px solid; font-weight: 600; letter-spacing: 0.1em; }
+    .sig-tag { padding: 0.14rem 0.4rem; border: 1px solid; font-weight: 600; letter-spacing: 0.04em; }
     .sig-tag.money { color: var(--amber); border-color: rgba(255,180,84,0.45); }
     .sig-tag.metal { color: #8fd3c7; border-color: rgba(143,211,199,0.4); }
     .sig-tag.krysha { color: var(--neon); border-color: var(--neon-soft); }
     .sig-tag.context { color: var(--cream-faint); border-color: var(--rule-strong); }
     .signal h4 { margin-top: 0.45rem; font-size: 1.02rem; font-weight: 500; line-height: 1.26; transition: color 0.15s; }
     .signal:hover h4 { color: var(--neon); }
-    .sig-conf { margin-top: 0.42rem; font-family: var(--mono); font-size: 0.5rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .sig-conf { margin-top: 0.42rem; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; }
     .sig-conf.confirmed { color: #9ed49e; }
     .sig-conf.credible { color: var(--amber); }
     .sig-conf.inference { color: var(--neon); }
-    .sig-all { display: block; text-align: center; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream); text-decoration: none; border: 1px solid var(--rule-strong); padding: 0.75rem; margin-top: 1.1rem; transition: color 0.15s, border-color 0.15s; }
+    .sig-all { display: block; text-align: center; font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream); text-decoration: none; border: 1px solid var(--rule-strong); padding: 0.75rem; margin-top: 1.1rem; transition: color 0.15s, border-color 0.15s; }
     .sig-all:hover { color: var(--neon); border-color: var(--neon); }
-    .sig-note { margin-top: 0.7rem; font-family: var(--mono); font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-faint); text-align: center; }
+    .sig-note { margin-top: 0.7rem; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); text-align: center; }
 
     /* ====== SECTIONS BELOW THE FOLD ====== */
     section { padding: 3.6rem 0; }
     .sec-head { display: flex; align-items: baseline; gap: 1.1rem; margin-bottom: 2.1rem; }
-    .sec-num { font-family: var(--mono); font-size: 0.66rem; font-weight: 600; color: var(--amber); }
-    .sec-title { font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cream-faint); }
+    .sec-num { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; color: var(--amber); }
+    .sec-title { font-family: var(--mono); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); }
     .sec-head.rule::after { content: ''; flex: 1; height: 1px; background: var(--rule); align-self: center; }
 
     /* Bloodline band */
     .bl-band { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--bg-3), var(--bg-2) 55%, #16120d); border: 1px solid var(--neon-soft); box-shadow: inset 0 0 90px rgba(179,136,255,0.045); }
     .bl-band::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 14% 0%, rgba(179,136,255,0.14), transparent 55%), radial-gradient(ellipse at 92% 100%, rgba(255,180,84,0.06), transparent 60%); }
     .bl-mast { position: relative; z-index: 1; padding: 2.6rem 2.8rem 0.4rem; }
-    .bl-kicker { font-family: var(--mono); font-size: 0.58rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--amber); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+    .bl-kicker { font-family: var(--mono); font-size: 0.84rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
     .bl-kicker::before { content: ''; width: 2.2rem; height: 1px; background: var(--amber); }
     .bl-title { font-size: clamp(2.4rem, 5.5vw, 4.2rem); font-weight: 400; line-height: 0.95; letter-spacing: -0.015em; text-transform: uppercase; }
     .bl-title b { font-weight: 700; color: var(--neon); text-shadow: 0 0 16px var(--neon-soft); animation: flicker 8s linear infinite; }
-    .bl-standfirst { margin-top: 1.2rem; font-size: 1.1rem; font-weight: 300; line-height: 1.62; color: var(--cream); max-width: 62ch; }
+    .bl-standfirst { margin-top: 1.2rem; font-size: 1.1rem; font-weight: 400; line-height: 1.62; color: var(--cream); max-width: 62ch; }
     .bl-standfirst strong { font-weight: 500; }
     .bl-stats { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.3rem; }
-    .bl-stats span { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-dim); border: 1px solid var(--rule); padding: 0.4rem 0.7rem; background: rgba(17,15,11,0.55); }
+    .bl-stats span { font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-dim); border: 1px solid var(--rule); padding: 0.4rem 0.7rem; background: rgba(17,15,11,0.55); }
     .bl-stats b { color: var(--amber); font-weight: 600; }
     .bl-actions { display: flex; align-items: center; gap: 1.6rem; margin-top: 1.7rem; flex-wrap: wrap; }
-    .btn-primary { font-family: var(--mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--bg); background: var(--neon); padding: 0.95rem 1.7rem; border: 1px solid var(--neon); transition: background 0.15s; }
+    .btn-primary { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: var(--bg); background: var(--neon); padding: 0.95rem 1.7rem; border: 1px solid var(--neon); transition: background 0.15s; }
     .btn-primary:hover { background: #c6a4ff; }
-    .link-arrow { font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--cream); border-bottom: 1px solid var(--rule-strong); padding-bottom: 3px; transition: color 0.15s, border-color 0.15s; }
+    .link-arrow { font-family: var(--mono); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: var(--cream); border-bottom: 1px solid var(--rule-strong); padding-bottom: 3px; transition: color 0.15s, border-color 0.15s; }
     .link-arrow:hover { color: var(--amber); border-color: var(--amber); }
-    .bl-note { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-faint); }
+    .bl-note { font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); }
     .bl-tree { position: relative; z-index: 1; padding: 0.6rem 2rem 0; }
     .bl-tree svg { width: 100%; height: auto; display: block; overflow: visible; }
     .bl-tree .lin { fill: none; stroke: rgba(179,136,255,0.5); stroke-width: 1.6; }
@@ -175,16 +177,16 @@
     .bl-num-svg { fill: var(--amber); font-family: var(--mono); font-size: 10px; font-weight: 600; }
     .bl-t { fill: var(--cream); font-family: var(--serif); font-size: 15.5px; font-weight: 500; transition: fill 0.15s; }
     .bl-node:hover .bl-t { fill: var(--neon); }
-    .bl-e { fill: var(--cream-faint); font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.12em; }
-    .bl-br { fill: rgba(255,180,84,0.65); font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.18em; }
+    .bl-e { fill: var(--cream-faint); font-family: var(--mono); font-size: 9.6px; letter-spacing: 0.04em; }
+    .bl-br { fill: rgba(255,180,84,0.65); font-family: var(--mono); font-size: 9.6px; letter-spacing: 0.04em; }
     .bl-br.ghost { fill: rgba(240,231,216,0.4); }
     .bl-rail { list-style: none; display: none; flex-direction: column; position: relative; z-index: 1; padding: 0.4rem 1.2rem 1.2rem; }
     .bl-rail a { display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: baseline; gap: 1rem; text-decoration: none; color: inherit; padding: 0.72rem 0.9rem; border-bottom: 1px solid var(--rule); }
     .bl-rail li:last-child a { border-bottom: none; }
-    .bl-num { font-family: var(--mono); font-size: 0.62rem; font-weight: 600; color: var(--amber); }
+    .bl-num { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; color: var(--amber); }
     .bl-chap { font-size: 1.05rem; font-weight: 500; line-height: 1.25; }
     .bl-rail a:hover .bl-chap { color: var(--neon); }
-    .bl-min { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-faint); }
+    .bl-min { font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); }
     .bl-band .pad-b { padding-bottom: 1.6rem; }
     @media (max-width: 760px) { .bl-tree { display: none; } .bl-rail { display: flex; } }
 
@@ -192,45 +194,45 @@
     .bio-intro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.6rem; align-items: end; margin-bottom: 1.9rem; }
     .bio-h { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.01em; }
     .bio-h em { font-style: italic; color: var(--neon); }
-    .bio-sub { font-size: 1rem; font-weight: 300; line-height: 1.62; color: var(--cream-dim); }
+    .bio-sub { font-size: 1rem; font-weight: 400; line-height: 1.62; color: var(--cream-dim); }
     .bio-sub strong { color: var(--cream); font-weight: 500; }
 
     .states { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule-strong); background: var(--bg-2); }
     .state { display: block; text-decoration: none; color: inherit; padding: 1.5rem 1.4rem 1.6rem; border-right: 1px solid var(--rule); transition: background 0.15s; }
     .state:last-child { border-right: none; }
     .state.on:hover { background: rgba(179,136,255,0.06); }
-    .state-idx { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.1em; color: var(--cream-faint); }
+    .state-idx { font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; color: var(--cream-faint); }
     .state-name { font-size: 1.32rem; font-weight: 500; margin-top: 0.45rem; line-height: 1.15; }
     .state.on .state-name b { color: var(--neon); font-weight: 500; }
-    .state-def { font-size: 0.88rem; font-weight: 300; line-height: 1.55; color: var(--cream-dim); margin-top: 0.7rem; }
-    .state-who { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.08em; line-height: 1.7; color: var(--cream-faint); margin-top: 0.85rem; text-transform: uppercase; }
-    .state-chip { display: inline-block; margin-top: 1rem; font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--rule-strong); padding: 0.3rem 0.55rem; color: var(--cream-faint); }
+    .state-def { font-size: 1.0rem; font-weight: 400; line-height: 1.55; color: var(--cream-dim); margin-top: 0.7rem; }
+    .state-who { font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; line-height: 1.7; color: var(--cream-faint); margin-top: 0.85rem; text-transform: uppercase; }
+    .state-chip { display: inline-block; margin-top: 1rem; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--rule-strong); padding: 0.3rem 0.55rem; color: var(--cream-faint); }
     .state-chip.live { color: var(--neon); border-color: var(--neon-soft); }
     .state-chip.next { color: var(--amber); border-color: var(--amber-soft); }
 
     .files { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1.1rem; margin-top: 1.1rem; }
     .file { display: flex; flex-direction: column; gap: 0.4rem; text-decoration: none; color: inherit; border: 1px solid var(--rule); background: linear-gradient(150deg, var(--bg-3), var(--bg-2)); padding: 1.2rem 1.2rem 1.3rem; transition: border-color 0.15s, background 0.15s; }
     .file:hover { border-color: var(--neon-soft); background: var(--bg-3); }
-    .file-tier { font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+    .file-tier { font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); }
     .file-name { font-size: 1.24rem; font-weight: 500; line-height: 1.14; transition: color 0.15s; }
     .file:hover .file-name { color: var(--neon); }
-    .file-alias { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream-faint); }
-    .file-line { font-size: 0.86rem; font-weight: 300; line-height: 1.5; color: var(--cream-dim); margin-top: 0.15rem; }
-    .file-go { margin-top: auto; padding-top: 0.8rem; font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); }
+    .file-alias { font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); }
+    .file-line { font-size: 1.0rem; font-weight: 400; line-height: 1.5; color: var(--cream-dim); margin-top: 0.15rem; }
+    .file-go { margin-top: auto; padding-top: 0.8rem; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream); }
     .bio-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; flex-wrap: wrap; margin-top: 1.3rem; }
-    .bio-foot .note { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-faint); }
+    .bio-foot .note { font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); }
 
     /* dispatch archive (ruled list, with thumbs) */
     /* index style, no thumbnails: the hero displays, the archive indexes */
     .arch { border-top: 2px solid var(--rule-strong); }
     .arch a { display: grid; grid-template-columns: 1fr auto; gap: 1.6rem; align-items: baseline; text-decoration: none; color: inherit; padding: 0.95rem 0.2rem; border-bottom: 1px solid var(--rule); transition: background 0.15s; }
     .arch a:hover { background: rgba(179,136,255,0.05); }
-    .arch .a-meta { display: block; margin-bottom: 0.35rem; font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+    .arch .a-meta { display: block; margin-bottom: 0.35rem; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); }
     .arch h4 { font-size: 1.18rem; font-weight: 500; line-height: 1.2; transition: color 0.15s; }
     .arch a:hover h4 { color: var(--neon); }
-    .arch .a-sub { display: block; margin-top: 0.3rem; font-size: 0.86rem; font-weight: 300; color: var(--cream-dim); font-style: italic; }
-    .arch .a-date { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-faint); white-space: nowrap; }
-    .arch-note { margin-top: 1rem; font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-faint); }
+    .arch .a-sub { display: block; margin-top: 0.3rem; font-size: 1.0rem; font-weight: 400; color: var(--cream-dim); font-style: italic; }
+    .arch .a-date { font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); white-space: nowrap; }
+    .arch-note { margin-top: 1rem; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); }
     .arch-note a { color: var(--cream-dim); text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
     .arch-note a:hover { color: var(--neon); border-color: var(--neon); }
 
@@ -239,51 +241,51 @@
     .layer { display: block; text-decoration: none; color: inherit; padding: 1.7rem 1.6rem 1.8rem; border-right: 1px solid var(--rule); transition: background 0.15s; }
     .layer:last-child { border-right: none; }
     .layer:hover { background: rgba(179,136,255,0.05); }
-    .layer-idx { font-family: var(--mono); font-size: 0.58rem; color: var(--cream-faint); letter-spacing: 0.1em; }
+    .layer-idx { font-family: var(--mono); font-size: 0.84rem; color: var(--cream-faint); letter-spacing: 0.04em; }
     .layer-name { font-size: 1.4rem; font-weight: 500; margin-top: 0.5rem; }
     .layer-name b { color: var(--neon); font-weight: 500; }
-    .layer-desc { font-size: 0.92rem; font-weight: 300; line-height: 1.58; color: var(--cream-dim); margin-top: 0.8rem; }
-    .layer-tag { margin-top: 1.1rem; font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+    .layer-desc { font-size: 1.0rem; font-weight: 400; line-height: 1.58; color: var(--cream-dim); margin-top: 0.8rem; }
+    .layer-tag { margin-top: 1.1rem; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); }
 
     /* instruments (now the tail of The Leverage) */
     .cta-band { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid var(--neon-soft); border-top: none; }
     .cta { display: flex; flex-direction: column; gap: 0.55rem; background: linear-gradient(145deg, var(--bg-3), var(--bg-2)); padding: 1.6rem 1.7rem 1.7rem; text-decoration: none; color: inherit; border-right: 1px solid var(--rule); transition: background 0.15s; }
     .cta:last-child { border-right: none; }
     .cta:hover { background: var(--bg-3); }
-    .cta-cat { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); }
+    .cta-cat { font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); }
     .cta-title { font-size: 1.4rem; font-weight: 500; transition: color 0.15s; }
     .cta:hover .cta-title { color: var(--neon); }
-    .cta-desc { font-size: 0.88rem; font-weight: 300; line-height: 1.55; color: var(--cream-dim); }
-    .cta-go { margin-top: auto; padding-top: 0.6rem; font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream); }
+    .cta-desc { font-size: 1.0rem; font-weight: 400; line-height: 1.55; color: var(--cream-dim); }
+    .cta-go { margin-top: auto; padding-top: 0.6rem; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream); }
 
     /* closing block : about + subscribe + contact in one */
     .close { border: 1px solid var(--rule-strong); background: var(--bg-2); }
     .close-top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; padding: 2.4rem 2.4rem 2.2rem; border-bottom: 1px solid var(--rule); }
     .about-pull { font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 400; line-height: 1.28; }
     .about-pull em { font-style: italic; color: var(--neon); }
-    .about-body p { font-size: 1rem; font-weight: 300; line-height: 1.72; color: var(--cream-dim); }
+    .about-body p { font-size: 1rem; font-weight: 400; line-height: 1.72; color: var(--cream-dim); }
     .about-body p + p { margin-top: 1.1rem; }
     .about-body strong { color: var(--cream); font-weight: 500; }
-    .about-sig { margin-top: 1.4rem; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+    .about-sig { margin-top: 1.4rem; font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); }
     .close-bot { display: grid; grid-template-columns: 1fr 1fr; }
     .close-cell { padding: 1.9rem 2.4rem 2rem; border-right: 1px solid var(--rule); display: flex; flex-direction: column; gap: 0.7rem; }
     .close-cell:last-child { border-right: none; }
     .close-h { font-size: 1.42rem; font-weight: 400; line-height: 1.25; }
     .close-h em { font-style: italic; color: var(--neon); }
-    .close-p { font-size: 0.92rem; font-weight: 300; line-height: 1.6; color: var(--cream-dim); }
-    .contact-mail { font-family: var(--mono); font-size: 0.8rem; color: var(--cream); text-decoration: none; background: var(--bg); border: 1px solid var(--rule-strong); padding: 0.85rem 1rem; transition: border-color 0.15s, color 0.15s; word-break: break-all; align-self: flex-start; }
+    .close-p { font-size: 1.0rem; font-weight: 400; line-height: 1.6; color: var(--cream-dim); }
+    .contact-mail { font-family: var(--mono); font-size: 1.0rem; color: var(--cream); text-decoration: none; background: var(--bg); border: 1px solid var(--rule-strong); padding: 0.85rem 1rem; transition: border-color 0.15s, color 0.15s; word-break: break-all; align-self: flex-start; }
     .contact-mail:hover { border-color: var(--neon); color: var(--neon); }
-    .btn-sub { align-self: flex-start; font-family: var(--mono); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--bg); background: var(--neon); padding: 0.85rem 1.4rem; border: 1px solid var(--neon); transition: background 0.15s; }
+    .btn-sub { align-self: flex-start; font-family: var(--mono); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: var(--bg); background: var(--neon); padding: 0.85rem 1.4rem; border: 1px solid var(--neon); transition: background 0.15s; }
     .btn-sub:hover { background: #c6a4ff; }
 
     footer { border-top: 1px solid var(--rule-strong); margin-top: 3.4rem; }
     .footer-inner { padding: 2.3rem 0 3.2rem; text-align: center; }
-    .footer-tagline { font-style: italic; font-weight: 300; font-size: 1.02rem; color: var(--cream-dim); }
+    .footer-tagline { font-style: italic; font-weight: 400; font-size: 1.02rem; color: var(--cream-dim); }
     .footer-tagline b { font-weight: 500; color: var(--amber); }
-    .footer-contact { margin-top: 1rem; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; }
+    .footer-contact { margin-top: 1rem; font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.04em; }
     .footer-contact a { color: var(--neon); text-decoration: none; border-bottom: 1px solid var(--neon-soft); padding-bottom: 1px; }
     .footer-contact a:hover { color: var(--amber); border-color: var(--amber); }
-    .footer-meta { margin-top: 0.9rem; font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-faint); }
+    .footer-meta { margin-top: 0.9rem; font-family: var(--mono); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cream-faint); }
     .footer-meta i { font-style: normal; color: var(--neon); padding: 0 0.5rem; }
 
     @media (prefers-reduced-motion: reduce) { .nameplate h1 .kry, .bl-title b, .mast-date .live::before { animation: none; } }
@@ -320,6 +322,25 @@
       .files { grid-template-columns: 1fr; }
     }
     @media (max-width: 620px) { .stick ul { display: none; } .mast-nav a { padding: 0.65rem 0.7rem; } }
+  
+    /* ===== readability and front page update, 23 Dec 2026 ===== */
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    .sig-top, .s-meta, .second .s-meta, .second .s-foot, .state-who, .file-tier, .file-alias, .file-go, .arch .a-meta, .arch .a-date, .arch-note, .layer-tag, .cta-cat, .cta-go, .lead-meta, .lead .readon, .bl-min, .bl-stats span, .bl-note, .bio-foot .note, .sec-title, .col-head, .col-head a, .mast-nav a, .stick a:not(.sb), .mast-date, .about-sig, .sig-all, .link-arrow, .btn-primary, .state-chip, .tag, .sig-tag { text-transform: none !important; }
+    .sec-head { align-items: center; } .sec-title { font-family: var(--serif); font-size: 1.7rem; letter-spacing: 0; color: var(--cream); }
+    .col-head .lbl { font-family: var(--serif); font-size: 1.25rem; letter-spacing: 0; font-weight: 500; }
+    .lead .tone, .second .tone { aspect-ratio: 1600 / 685 !important; }
+    .photo-cap { font-size: 0.95rem; color: var(--cream-faint); margin-top: 0.5rem; }
+    .first { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.6rem; padding: 1.7rem 0; border-bottom: 1px solid var(--rule-strong); align-items: center; }
+    .first p { font-size: 1.22rem; line-height: 1.5; max-width: 38em; } .first p b { color: var(--neon); font-weight: 500; }
+    .first ul { list-style: none; } .first li { border-bottom: 1px solid var(--rule); } .first li:last-child { border: 0; }
+    .first li a { display: block; padding: 0.55rem 0; text-decoration: none; font-size: 1.08rem; color: var(--cream); } .first li a span { color: var(--cream-faint); } .first li a:hover { color: var(--neon); }
+    .signal h4 { font-size: 1.06rem; line-height: 1.36; font-weight: 400; }
+    .sig-conf { text-transform: none; letter-spacing: 0; font-size: 0.86rem; }
+    .states { grid-template-columns: 1fr 1fr !important; } .state { border-bottom: none !important; }
+    .files { grid-template-columns: repeat(3, 1fr); } .btn-sub { text-transform: none !important; }
+    .bio-more { margin-top: 1.1rem; color: var(--cream-dim); font-size: 1.05rem; }
+    @media (max-width: 980px) { .files { grid-template-columns: 1fr 1fr; } .first { grid-template-columns: 1fr; gap: 1rem; } }
+    @media (max-width: 620px) { .files { grid-template-columns: 1fr; } .contact-mail { font-size: 0.86rem !important; letter-spacing: 0 !important; padding-left: 0.6rem !important; padding-right: 0.6rem !important; } .states { grid-template-columns: 1fr !important; } .state + .state { border-top: 1px solid var(--rule); } .mast-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; } .mast-nav a, .mast-nav a:first-child { border: 0; border-bottom: 1px solid var(--rule); text-align: center; padding: 0.7rem 0.2rem; } .mast-date .live { display: none; } .sec-title { font-size: 1.4rem; } }
   </style>
 </head>
 <body>
@@ -328,7 +349,7 @@
 
   <!-- STICKY COMPACT NAV (appears after masthead scrolls away) -->
   <div class="stick" id="stick">
-    <a class="sb" href="#top">End&nbsp;<b>Krysha</b></a>
+    <a class="sb" href="#top">End <b>Krysha</b></a>
     <ul>
       <li><a href="#signals">Signals</a></li>
       <li><a href="#dispatches">Dispatches</a></li>
@@ -342,7 +363,7 @@
   <header class="masthead" id="top">
     <div class="frame">
       <div class="mast-date">
-        <span id="dateline">Friday 21 August 2026</span>
+        <span id="dateline"></span>
         <span class="live">Field intelligence on the ransomware protection economy</span>
       </div>
       <div class="nameplate">
@@ -355,19 +376,27 @@
         <a href="#biographies">Biographies</a>
         <a href="#layers">The Leverage</a>
         <a href="#about">About</a>
-        <a class="ext" href="https://therenoproject.org/">The Observatory &rarr;</a>
+        <a class="ext" href="https://therenoproject.org/">The Observatory</a>
       </nav>
     </div>
   </header>
 
   <div class="frame">
 
+    <div class="first">
+      <p><b>Krysha</b> is Russian for roof. It is the protection that lets ransomware crews work from Russia without being stopped. This site documents who holds the roof up, and where it is weakest.</p>
+      <ul>
+        <li><a href="bloodline-part-1.html">New here? Start with The Bloodline <span>10 min</span></a></li>
+        <li><a href="biographies/">Looking for a person? Open the biographies</a></li>
+        <li><a href="recommendations.html">Want the bottom line? Read the recommendations</a></li>
+      </ul>
+    </div>
     <!-- FRONT PAGE : lead + signals, above the fold -->
     <div class="front">
       <div class="front-main">
-        <div class="col-head"><span class="lbl">Lead &middot; New File</span><a href="biographies/">All biographies &rarr;</a></div>
+        <div class="col-head"><span class="lbl">Latest biography</span><a href="biographies/">All biographies</a></div>
         <a class="lead" href="biographies/nefedov.html">
-          <div class="tone"><img src="images/nefedov-lead.jpg" alt="The Walk-Out: Oleg Nefedov, file 06"><span class="photo-tag">Cover &middot; the two photographs on the German wanted notice</span></div>
+          <div class="tone"><img src="images/nefedov-lead.jpg" alt="The Walk-Out: Oleg Nefedov, file 06"></div><div class="photo-cap">The two photographs on the German wanted notice</div>
           <div class="lead-txt">
             <div>
               <div class="lead-meta"><span class="tag">The Krysha</span><span>22 Oct 2026</span><span>25 min</span></div>
@@ -375,7 +404,7 @@
             </div>
             <div>
               <p class="excerpt">Armenia arrested the head of Black Basta on an American warrant, held him for the seventy-two hours its law allows, and watched him walk out of the courtroom during a fifteen-minute recess. Nineteen days later his companies began changing hands. This is the one file where the protection left paperwork.</p>
-              <span class="readon">Open the file &rarr;</span>
+              <span class="readon">Open the file</span>
             </div>
           </div>
         </a>
@@ -400,37 +429,17 @@
       <!-- SIGNALS : one surface only, trimmed to headlines
            Batch published 29 Oct 2026, dates verified at source. -->
       <aside class="front-side" id="signals">
-        <div class="col-head"><span class="lbl">Signals <b>&middot; The Wire</b></span><span>Updated 29 Oct</span></div>
-        <a class="signal" href="https://www.justice.gov/usao-edva/pr/bulletproof-website-domain-seized-international-law-enforcement-operation" target="_blank" rel="noopener">
-          <div class="sig-top"><span>27 Oct</span><span class="src">DOJ &middot; EDVA &middot; TRM Labs</span><span class="sig-tag metal">The Metal</span></div>
-          <h4>FBI seizes virtualine.net, the Russian-speaking bulletproof host that took unhosted bitcoin with no checks and drew more illicit crypto in 2026 than any other tracked host; no arrests, no operators named</h4>
-          <div class="sig-conf confirmed">&#9632; Confirmed reporting &middot; inflow shares are TRM on-chain attribution</div>
-        </a>
-        <a class="signal" href="https://cyberscoop.com/nefilim-hive-ransomware-affiliate-artem-stryzhak-sentenced/" target="_blank" rel="noopener">
-          <div class="sig-top"><span>27 Oct</span><span class="src">DOJ &middot; EDNY &middot; CyberScoop</span><span class="sig-tag context">Enforcement</span></div>
-          <h4>Artem Stryzhak, 36, a Ukrainian Nefilim and early Hive affiliate arrested in Spain in 2024, gets 70 months for attacks on hospitals, governments and law firms; the $11 million reward for Tymoshchuk stands</h4>
-          <div class="sig-conf confirmed">&#9632; Confirmed reporting</div>
-        </a>
-        <a class="signal" href="https://www.icij.org/news/2026/10/kremlin-payment-firm-a7-has-been-pumping-billions-in-untraceable-cash-into-global-financial-system" target="_blank" rel="noopener">
-          <div class="sig-top"><span>21 Oct</span><span class="src">ICIJ &middot; Proekt &middot; leaked A7 registers</span><span class="sig-tag money">The Money</span></div>
-          <h4>A7 moved at least 283 tons of cash rubles, over $14 billion, through Promsvyazbank to China in nine months; the A7A5 token was the overlay, not the engine</h4>
-          <div class="sig-conf credible">&#9632; Credible reporting &middot; leaked internal registers, corroborated by the FinCEN alert</div>
-        </a>
-        <a class="signal" href="https://www.interfax.ru/russia/1122578" target="_blank" rel="noopener">
-          <div class="sig-top"><span>15 Oct</span><span class="src">Interfax &middot; Treasury &middot; FinCEN</span><span class="sig-tag krysha">The Krysha</span></div>
-          <h4>Two weeks after Washington designated A7 a transnational criminal organisation, Moscow seated three ministers and Shor on an A7 supervisory council</h4>
-          <div class="sig-conf confirmed">&#9632; Confirmed reporting &middot; state-origin sourcing on the council</div>
-        </a>
-        <a class="sig-all" href="signals.html">Full wire, with the analysis &rarr;</a>
-        <div class="sig-note">Curated, tagged to the dependency it touches, graded by source reliability</div>
+        <div class="col-head"><span class="lbl">Signals</span><span id="wire-date"></span></div>
+        <div id="wire"><noscript><a href="signals.html">Read the full wire</a></noscript></div>
+        <a class="sig-all" href="signals.html">Full wire, with the analysis</a>
+        <div class="sig-note" style="text-transform:none;letter-spacing:0;font-family:var(--serif);font-size:.95rem">Confirmed reporting unless marked otherwise.</div>
       </aside>
     </div>
 
     <!-- 01 : THE BLOODLINE : the single entry to all seven parts -->
     <section id="bloodline" style="padding-top: 3rem;">
       <div class="sec-head rule">
-        <span class="sec-num">01</span>
-        <span class="sec-title">The Bloodline &middot; The Flagship Series</span>
+        <span class="sec-title">The Bloodline</span>
       </div>
       <div class="bl-band">
         <div class="bl-mast">
@@ -438,14 +447,14 @@
           <h2 class="bl-title">The <b>Bloodline</b></h2>
           <p class="bl-standfirst">Every major Russian ransomware brand since 2007 descends from a small circle of men who knew each other before 2014. <strong>Track the people and the chaos resolves into a family tree.</strong> Seven parts. Named, sourced, and graded.</p>
           <div class="bl-stats">
-            <span><b>96</b>&nbsp;named individuals</span>
-            <span><b>64%</b>&nbsp;confirmed</span>
-            <span><b>48</b>&nbsp;brands</span>
-            <span><b>51</b>&nbsp;lineage edges</span>
-            <span><b>1</b>&nbsp;family tree</span>
+            <span><b>96</b> named individuals</span>
+            <span><b>64%</b> confirmed</span>
+            <span><b>48</b> brands</span>
+            <span><b>51</b> lineage edges</span>
+            <span><b>1</b> family tree</span>
           </div>
           <div class="bl-actions">
-            <a class="btn-primary" href="bloodline-part-1.html">Start with Part 1&nbsp;&nbsp;&rarr;</a>
+            <a class="btn-primary" href="bloodline-part-1.html">Start with Part 1</a>
             <a class="link-arrow" href="bloodline-part-7.html">Skip to the conclusions</a>
             <a class="bl-note" href="#biographies">Companion: the biographies &darr;</a>
           </div>
@@ -521,72 +530,60 @@
 
     <!-- 02 : BIOGRAPHIES : plain noun in the nav, thesis in the bucket names -->
     <section id="biographies" style="padding-top: 0;">
-      <div class="sec-head rule"><span class="sec-num">02</span><span class="sec-title">Biographies &middot; The Files</span></div>
+      <div class="sec-head rule"><span class="sec-title">Biographies</span></div>
 
       <div class="bio-intro">
         <div class="bio-h">The people behind the brands, filed by the state of their <em>roof</em>.</div>
-        <div class="bio-sub">Every subject is classified by one thing: <strong>what the protection layer is doing for them.</strong> Four states, and movement between them is itself the story.</div>
+        <div class="bio-sub">Every subject is classified by one thing: <strong>what the protection layer is doing for them.</strong> Movement from one state to another is itself the story.</div>
       </div>
 
       <div class="states">
         <a class="state on" href="biographies/">
-          <div class="state-idx">/ 01</div>
+          
           <div class="state-name">The <b>Protected</b></div>
           <div class="state-def">Roof intact. Named, indicted and sanctioned in the West, untouched at home.</div>
           <div class="state-who">The Business Club &middot; Bogachev &middot; Yakubets &middot; Kovalev &middot; Nefedov</div>
-            <span class="state-chip live">5 files live &rarr;</span>
+            <span class="state-chip live">5 files live</span>
         </a>
         <a class="state on" href="biographies/matveev.html">
-          <div class="state-idx">/ 02</div>
+          
           <div class="state-name">The <b>Tolerated</b></div>
           <div class="state-def">Impunity without a patron. No handler, no service that ever came calling, and nothing done to him. Treasury's own word for the arrangement.</div>
           <div class="state-who">Matveev</div>
-          <span class="state-chip live">1 file live &rarr;</span>
+          <span class="state-chip live">1 file live</span>
         </a>
-        <div class="state">
-          <div class="state-idx">/ 03</div>
-          <div class="state-name">The Reached</div>
-          <div class="state-def">Caught outside the roof. Almost always in transit, almost never at home.</div>
-          <div class="state-who">Vinnik &middot; Penchukov &middot; Ptitsyn &middot; Besciokov</div>
-          <span class="state-chip">Planned</span>
-        </div>
-        <div class="state">
-          <div class="state-idx">/ 04</div>
-          <div class="state-name">The Roof Itself</div>
-          <div class="state-def">The providers, not the crews. The officers and intermediaries who extend or sell protection.</div>
-          <div class="state-who">Tsaregorodtsev &middot; Benderskiy</div>
-          <span class="state-chip">Planned</span>
-        </div>
+        
       </div>
 
+      <p class="bio-more">Two more sets of files are planned: people caught outside Russia, and the people who provide the protection.</p>
       <div class="files">
         <a class="file" href="biographies/business-club.html">
           <span class="file-tier">The Root &middot; 2007 to 2014</span>
           <span class="file-name">The Business Club</span>
           <span class="file-alias">Zeus &middot; GameOver Zeus</span>
           <span class="file-line">The crew that turned bank fraud into an institution, and the common ancestor of every Russian ransomware brand that followed.</span>
-          <span class="file-go">Enter the file &rarr;</span>
+          <span class="file-go">Enter the file</span>
         </a>
         <a class="file" href="biographies/bogachev.html">
           <span class="file-tier">Tier 1 &middot; The Architect</span>
           <span class="file-name">Evgeniy Bogachev</span>
           <span class="file-alias">Slavik</span>
           <span class="file-line">Author of Zeus and GameOver Zeus. A standing bounty, and life untouched inside Russia.</span>
-          <span class="file-go">Open the file &rarr;</span>
+          <span class="file-go">Open the file</span>
         </a>
         <a class="file" href="biographies/kovalev.html">
           <span class="file-tier">Tier 1 &middot; The CEO</span>
           <span class="file-name">Vitaly Kovalev</span>
           <span class="file-alias">Stern</span>
           <span class="file-line">The businessman behind TrickBot and Conti. Wanted on three continents, advising a deputy speaker of the Duma.</span>
-          <span class="file-go">Open the file &rarr;</span>
+          <span class="file-go">Open the file</span>
         </a>
         <a class="file" href="biographies/yakubets.html">
           <span class="file-tier">Tier 1 &middot; The In-Law</span>
           <span class="file-name">Maksim Yakubets</span>
           <span class="file-alias">Aqua</span>
           <span class="file-line">Evil Corp's leader, who married into the FSB and drew cover pay. The roof, made of relatives.</span>
-          <span class="file-go">Open the file &rarr;</span>
+          <span class="file-go">Open the file</span>
         </a>
 
         <a class="file" href="biographies/nefedov.html">
@@ -594,26 +591,26 @@
           <span class="file-name">Oleg Nefedov</span>
           <span class="file-alias">Tramp</span>
           <span class="file-line">Black Basta's founder. Arrested in Yerevan on an American warrant, gone in a fifteen-minute recess, and out of his own companies within weeks.</span>
-          <span class="file-go">Open the file &rarr;</span>
+          <span class="file-go">Open the file</span>
         </a>
         <a class="file" href="biographies/matveev.html">
           <span class="file-tier">The Tolerated &middot; File 05</span>
           <span class="file-name">Mikhail Matveev</span>
           <span class="file-alias">Wazawaka</span>
           <span class="file-line">Eight counts and ten million dollars in the West. At home, the smallest available charge, two days in custody, and a curfew nobody reported.</span>
-          <span class="file-go">Open the file &rarr;</span>
+          <span class="file-go">Open the file</span>
         </a>
       </div>
 
       <div class="bio-foot">
         <span class="note">Living files &middot; updated as new material lands &middot; confidence graded inside every file</span>
-        <a class="link-arrow" href="biographies/">All biographies &rarr;</a>
+        <a class="link-arrow" href="biographies/">All biographies</a>
       </div>
     </section>
 
     <!-- 03 : DISPATCHES : standalone pieces only, no series duplication -->
     <section id="dispatches" style="padding-top: 0;">
-      <div class="sec-head rule"><span class="sec-num">03</span><span class="sec-title">Dispatches &middot; The Archive</span></div>
+      <div class="sec-head rule"><span class="sec-title">All dispatches</span></div>
       <div class="arch">
         <a href="the-metal-part-1.html">
           <span><span class="a-meta">The Metal</span><h4>Indifference as a Service</h4><span class="a-sub">What a bulletproof host actually sells, why the ecosystem cannot run without it, and why the roof needs the metal. The Metal, Part 1.</span></span>
@@ -641,31 +638,31 @@
 
     <!-- 04 : THE LEVERAGE : framework plus the instruments that carry it -->
     <section id="layers" style="padding-top: 0;">
-      <div class="sec-head rule"><span class="sec-num">04</span><span class="sec-title">The Leverage &middot; Three Layers of the Roof</span></div>
+      <div class="sec-head rule"><span class="sec-title">The Leverage: three layers of the roof</span></div>
       <div class="layers">
-        <a class="layer" href="after-garantex.html"><div class="layer-idx">/ 01</div><div class="layer-name">The <b>Money</b></div><div class="layer-desc">Exchanges, OTC desks, and mule networks that turn extortion into spendable cash. Cut the cash-out and the model stalls.</div><div class="layer-tag">Financial Layer &middot; Read: After Garantex &rarr;</div></a>
-        <a class="layer" href="the-metal-part-1.html"><div class="layer-idx">/ 02</div><div class="layer-name">The <b>Metal</b></div><div class="layer-desc">Bulletproof hosting and physical infrastructure that ignores takedown requests. Pull the servers and the operation goes dark.</div><div class="layer-tag">Infrastructure Layer &middot; Read: Indifference as a Service &rarr;</div></a>
-        <a class="layer" href="the-roof-has-windows.html"><div class="layer-idx">/ 03</div><div class="layer-name">The <b>Krysha</b></div><div class="layer-desc">The active protection the Russian state extends to its crews: shelter from extradition, immunity from domestic enforcement, and license to operate against the West. The decisive layer, and the real target.</div><div class="layer-tag">Protection Layer &middot; Read: The Roof Has Windows &rarr;</div></a>
+        <a class="layer" href="after-garantex.html"><div class="layer-name">The <b>Money</b></div><div class="layer-desc">Exchanges, OTC desks, and mule networks that turn extortion into spendable cash. Cut the cash-out and the model stalls.</div><div class="layer-tag">Financial Layer &middot; Read: After Garantex</div></a>
+        <a class="layer" href="the-metal-part-1.html"><div class="layer-name">The <b>Metal</b></div><div class="layer-desc">Bulletproof hosting and physical infrastructure that ignores takedown requests. Pull the servers and the operation goes dark.</div><div class="layer-tag">Infrastructure Layer &middot; Read: Indifference as a Service</div></a>
+        <a class="layer" href="the-roof-has-windows.html"><div class="layer-name">The <b>Krysha</b></div><div class="layer-desc">The active protection the Russian state extends to its crews: shelter from extradition, immunity from domestic enforcement, and license to operate against the West. The decisive layer, and the real target.</div><div class="layer-tag">Protection Layer &middot; Read: The Roof Has Windows</div></a>
       </div>
       <div class="cta-band">
         <a class="cta" href="https://research.therenoproject.org/map">
           <span class="cta-cat">Primary Instrument</span><span class="cta-title">The Ecosystem Map</span>
-          <span class="cta-desc">The full dependency graph: financial flows, infrastructure, and the protection layers that hold it together.</span><span class="cta-go">Open the map &rarr;</span>
+          <span class="cta-desc">The full dependency graph: financial flows, infrastructure, and the protection layers that hold it together.</span><span class="cta-go">Open the map</span>
         </a>
         <a class="cta" href="https://research.therenoproject.org/krysha">
           <span class="cta-cat">Interactive Simulator &middot; Beta</span><span class="cta-title">Play KRYSHA</span>
-          <span class="cta-desc">Spend pressure on real levers and watch the ecosystem adapt the way the framework predicts.</span><span class="cta-go">Enter the simulator &rarr;</span>
+          <span class="cta-desc">Spend pressure on real levers and watch the ecosystem adapt the way the framework predicts.</span><span class="cta-go">Enter the simulator</span>
         </a>
         <a class="cta" href="recommendations.html">
           <span class="cta-cat">What Follows From It</span><span class="cta-title">Recommendations</span>
-          <span class="cta-desc">Where the analysis points: the specific pressure that would make the arrangement expensive to keep.</span><span class="cta-go">Read the recommendations &rarr;</span>
+          <span class="cta-desc">Where the analysis points: the specific pressure that would make the arrangement expensive to keep.</span><span class="cta-go">Read the recommendations</span>
         </a>
       </div>
     </section>
 
     <!-- 05 : CLOSING BLOCK : about, subscribe and contact in one -->
     <section id="about" style="padding-top: 0;">
-      <div class="sec-head rule"><span class="sec-num">05</span><span class="sec-title">About the Project</span></div>
+      <div class="sec-head rule"><span class="sec-title">About the Project</span></div>
       <div class="close">
         <div class="close-top">
           <div class="about-pull">Documenting what it takes to make ransomware <em>structurally</em> expensive to run.</div>
@@ -679,7 +676,7 @@
           <div class="close-cell">
             <div class="close-h">Get the <em>dispatches</em> in your inbox.</div>
             <div class="close-p">Field intelligence on the ransomware protection economy. No spam.</div>
-            <a class="btn-sub" href="mailto:contact@therenoproject.org?subject=Subscribe%20to%20End%20Krysha%20dispatches">Subscribe by email&nbsp;&nbsp;&rarr;</a>
+            <a class="btn-sub" href="mailto:contact@therenoproject.org?subject=Subscribe%20to%20End%20Krysha%20dispatches">Subscribe by email</a>
           </div>
           <div class="close-cell" id="contact">
             <div class="close-h">Have a tip, a lead, or a <em>correction</em>?</div>
@@ -694,7 +691,7 @@
       <div class="footer-inner">
         <p class="footer-tagline">The <b>biggest little</b> threat intel project in the world.</p>
         <p class="footer-contact">Contact: <a href="mailto:contact@therenoproject.org">contact@therenoproject.org</a></p>
-        <p class="footer-meta">End Krysha <i>&#10022;</i> A publication of the Ransomware Ecosystem Network Observatory <i>&#10022;</i> Author: Reno <i>&#10022;</i> Beta</p>
+        <p class="footer-meta">End Krysha <i>&#10022;</i> A publication of the Ransomware Ecosystem Network Observatory <i>&#10022;</i> Author: Reno </p>
       </div>
     </footer>
   </div>
@@ -743,5 +740,35 @@
     window.addEventListener('resize', function () { init(); if (reduce) draw(); });
     init(); draw();
   </script>
+<script>
+  (function () {
+    /* HAND: signals written by hand. EV: fallback copy of map events if the live file fails to load. */
+    var HAND = [{"u": "https://www.justice.gov/usao-edva/pr/bulletproof-website-domain-seized-international-law-enforcement-operation", "d": "2026-10-27", "c": "metal", "t": "The Metal", "h": "FBI seizes virtualine.net, the Russian-speaking bulletproof host that took unhosted bitcoin with no checks and drew more illicit crypto in 2026 than any other tracked host; no arrests, no operators named", "k": "confirmed", "n": "Confirmed reporting \u00b7 inflow shares are TRM on-chain attribution"}, {"u": "https://cyberscoop.com/nefilim-hive-ransomware-affiliate-artem-stryzhak-sentenced/", "d": "2026-10-27", "c": "context", "t": "Enforcement", "h": "Artem Stryzhak, 36, a Ukrainian Nefilim and early Hive affiliate arrested in Spain in 2024, gets 70 months for attacks on hospitals, governments and law firms; the $11 million reward for Tymoshchuk stands", "k": "confirmed", "n": "Confirmed reporting"}, {"u": "https://www.icij.org/news/2026/10/kremlin-payment-firm-a7-has-been-pumping-billions-in-untraceable-cash-into-global-financial-system", "d": "2026-10-21", "c": "money", "t": "The Money", "h": "A7 moved at least 283 tons of cash rubles, over $14 billion, through Promsvyazbank to China in nine months; the A7A5 token was the overlay, not the engine", "k": "credible", "n": "Credible reporting \u00b7 leaked internal registers, corroborated by the FinCEN alert"}, {"u": "https://www.interfax.ru/russia/1122578", "d": "2026-10-15", "c": "krysha", "t": "The Krysha", "h": "Two weeks after Washington designated A7 a transnational criminal organisation, Moscow seated three ministers and Shor on an A7 supervisory council", "k": "confirmed", "n": "Confirmed reporting \u00b7 state-origin sourcing on the council"}];
+    var EV = {"bph": [{"month": "2026-11", "status": "NOTABLE", "label": "Virtualine: no successor name found one month after the Oct 27 seizure; two Russian hosting providers hit in one week", "conf": "CREDIBLE"}], "callers": [{"month": "2026-11", "status": "NOTABLE", "label": "Voice phishing run as a platform: the crew charged on Nov 18 used AI-generated voices, spoofed numbers and fake VPN login pages", "conf": "CONFIRMED"}], "loaders": [{"month": "2026-11", "status": "DISRUPTED", "label": "Endgame takes down Gootloader and CastleRAT (Nov 12 to 13); US prosecutors tie Gootloader to at least 44 US ransomware victims", "conf": "CONFIRMED"}], "stealers": [{"month": "2026-11", "status": "DISRUPTED", "label": "Operation Endgame hits StealC again (Nov 12 to 13): about 102 servers seized, second action in five months, 6.4 million stolen logins recovered, no arrests", "conf": "CONFIRMED"}], "exploits": [{"month": "2026-11", "status": "NOTABLE", "label": "Synology flaw fixed in 2024 (CVE-2024-10441) used for C3RB3R ransomware in autumn 2026; added to the US exploited list Nov 18", "conf": "CONFIRMED"}], "iab": [{"month": "2026-11", "status": "NOTABLE", "label": "Public access-broker listings down about 40 percent as deals move to private channels (ZeroFox, single source)", "conf": "CREDIBLE"}], "raas": [{"month": "2026-11", "status": "DISRUPTED", "label": "Core of the crew behind Chaos ransomware charged in Ukraine (Nov 18): four key members in custody after 66 searches; 28 companies paid $40.5 million plus", "conf": "CONFIRMED"}], "affiliate": [{"month": "2026-11", "status": "NOTABLE", "label": "Alleged INC and Lynx affiliate Roman Khlynovskiy extradited from Italy; first US court appearance Nov 16, trial set for Jan 19, 2027", "conf": "CONFIRMED"}], "leaksite": [{"month": "2026-11", "status": "NOTABLE", "label": "November 1,278 claims, the highest month in the collection; 983 without N0n, whose 295 claims are inflated", "conf": "CONFIRMED"}, {"month": "2026-11", "status": "NOTABLE", "label": "Five tracked brands post nothing in November: Lynx, ShinyHunters, DragonForce, Clop and Storm", "conf": "CONFIRMED"}], "negot": [{"month": "2026-11", "status": "NOTABLE", "label": "Second ransom recovery operator indicted in two months (Nov 25): Juan Ricardo Palacio Escobar charged with wire fraud", "conf": "CONFIRMED"}], "cex": [{"month": "2026-11", "status": "NOTABLE", "label": "Binance theft aftermath: loss put at $6.43 billion with about $2.85 billion frozen (Elliptic, single source); issuers freeze about $10 million of the Mercado Bitcoin theft", "conf": "CREDIBLE"}], "ruexch": [{"month": "2026-11", "status": "NOTABLE", "label": "Treasury ties MEXC to Garantex, Grinex, A7 and A7A5 (Nov 6); A7 Sub-Agents rule still pending after comments closed Nov 4", "conf": "CONFIRMED"}], "exchl": [{"month": "2026-11", "status": "DEGRADED", "label": "US cuts MEXC off from American finance (order Nov 6, in force about Dec 10): Treasury counts at least $16 billion in illicit funds", "conf": "CONFIRMED"}], "mvd": [{"month": "2026-11", "status": "NOTABLE", "label": "Russia acts on a domestic-victim crew again: three alleged VasyGrek members detained (Interior Ministry, Nov 3)", "conf": "CREDIBLE"}], "enab-ai": [{"month": "2026-11", "status": "NOTABLE", "label": "Criminal tooling targets AI assistants: scripts hunt for AI coding-assistant credential files (Hunt.io); N0n spent $7,000 plus on generative AI (Bitdefender); each single source", "conf": "CREDIBLE"}], "bridge": [{"month": "2026-11", "status": "NOTABLE", "label": "Chainflip cross-chain swap service drained of about $12 million using its own protocol key (Nov 21); proceeds moved through Tornado Cash", "conf": "CREDIBLE"}]};
+    var LAYER = { money: 'The Money', metal: 'The Metal', krysha: 'The Krysha', context: 'Enforcement' };
+    var NODE = { bph:'metal', vpn:'metal', domains:'metal', transit:'metal', cex:'money', ruexch:'money', exchl:'money', otc:'money', bankacct:'money', bridge:'money', mixers:'money', mvd:'krysha', fsb:'krysha', raas:'context', affiliate:'context', loaders:'context', stealers:'context', negot:'context', callers:'context' };
+    var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    function row(o) {
+      var a = document.createElement('a'); a.className = 'signal'; a.href = o.u;
+      var t = document.createElement('div'); t.className = 'sig-top';
+      var d = document.createElement('span'); d.textContent = o.when; var g = document.createElement('span'); g.className = 'sig-tag ' + o.c; g.textContent = LAYER[o.c]; t.append(d, g);
+      var h = document.createElement('h4'); h.textContent = o.h; a.append(t, h);
+      if (o.k !== 'confirmed') { var c = document.createElement('div'); c.className = 'sig-conf credible'; c.textContent = o.n; a.append(c); }
+      return a;
+    }
+    function draw(ev) {
+      var all = [], W = { DISRUPTED: 0, DEGRADED: 1, RECONSTITUTING: 2, NOTABLE: 3 };
+      Object.keys(ev).forEach(function (n) { if (NODE[n]) ev[n].forEach(function (e) { if (e.conf === 'CONFIRMED') all.push({ n: n, e: e }); }); });
+      var ym = all.map(function (x) { return x.e.month; }).sort().pop();
+      var fresh = all.filter(function (x) { return x.e.month === ym; }).sort(function (a, b) { return W[a.e.status] - W[b.e.status]; }).slice(0, 4).map(function (x) { return { d: ym + '-31', when: MON[+ym.slice(5) - 1], c: NODE[x.n], h: x.e.label, k: 'confirmed', u: 'https://research.therenoproject.org/map' }; });
+      var hand = HAND.map(function (o) { return Object.assign({ when: +o.d.slice(8) + ' ' + MON[+o.d.slice(5, 7) - 1] }, o); });
+      var list = fresh.concat(hand).sort(function (a, b) { return b.d.localeCompare(a.d); }).slice(0, 6);
+      var w = document.getElementById('wire'); w.textContent = ''; list.forEach(function (o) { w.append(row(o)); });
+      document.getElementById('wire-date').textContent = MON[+list[0].d.slice(5, 7) - 1] + ' ' + list[0].d.slice(0, 4);
+    }
+    draw(EV);
+    var s = document.createElement('script'); s.src = 'https://research.therenoproject.org/data/packs/events.js'; s.onload = function () { try { draw(window.MAP_PACKS.events.byNode); } catch (e) {} }; document.head.append(s);
+  })();
+</script>
 </body>
 </html>
